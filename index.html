@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.2/rollups/aes.js"
+      integrity="sha256-/H4YS+7aYb9kJ5OKhFYPUjSJdrtV6AeyJOtTkw6X72o="
+      crossorigin="anonymous"
+    ></script>
+    <title>PassKeeper</title>
+    <meta
+      name="description"
+      content="PassKeeper is the browser based password manager that store your credentials in browser local storage in encrypted format"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>PassKeeper</h1>
+    </header>
+    <main>
+      <section class="form-section">
+        <h2>Save new password</h2>
+        <form id="form">
+          <div>
+            <label for="site">Site: </label>
+            <input
+              required
+              class="input"
+              id="site"
+              type="text"
+              name="site"
+              placeholder="Example: Instagram"
+            />
+          </div>
+          <div>
+            <label for="username">Username: </label>
+            <input
+              required
+              class="input"
+              type="text"
+              name="username"
+              id="username"
+              placeholder="Example: JohnDoe"
+            />
+          </div>
+          <div>
+            <label for="password">Password: </label>
+            <span>
+              <input
+                required
+                class="input"
+                type="password"
+                placeholder="Example: Pass@123"
+                name="password"
+                id="password"
+              />
+              <button id="eyeBtn" class="eye-btn">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </span>
+          </div>
+          <button id="addBtn" class="button-add">
+            <i class="fa-solid fa-plus"></i>Add
+          </button>
+        </form>
+      </section>
+      <section class="saved-passwords">
+        <h2>Your saved passwords</h2>
+        <p id="noPass" hidden>No saved Passwords yet...</p>
+        <table id="table">
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Site</th>
+              <th>Username</th>
+              <th>Password</th>
+              <th>Copy Password</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="container"></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+  <script type="module" src="script.js"></script>
+</html>

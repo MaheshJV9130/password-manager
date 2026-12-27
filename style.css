@@ -1,0 +1,307 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #111827;
+  --navy-soft: #1f2937;
+  --purple: #7c3aed;
+  --purple-light: #a78bfa;
+  --text: #172033;
+  --muted: #68738a;
+  --line: #e8eaf2;
+  --surface: #ffffff;
+  --page: #f4f6fb;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.08), transparent 28rem),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.08), transparent 26rem),
+    var(--page);
+}
+
+header {
+  height: 76px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(17, 24, 39, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.14);
+}
+
+header h1 {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+main {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 42px 0 64px;
+}
+
+.form-section h2,
+.saved-passwords h2 {
+  margin-bottom: 18px;
+  text-align: center;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  letter-spacing: -0.02em;
+}
+
+.form-section h2 {
+  color: var(--text);
+}
+
+.form-section form {
+  width: min(430px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 30px;
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 18px 50px rgba(35, 41, 70, 0.10);
+}
+
+.form-section form div {
+  width: 100%;
+  display: grid;
+  gap: 7px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: #4a5568;
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  background: #fbfbfd;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.input:hover {
+  border-color: #d4d7e2;
+}
+
+.input:focus {
+  border-color: var(--purple);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.11);
+}
+
+.input::placeholder {
+  color: #a1a8b7;
+  font-size: 0.86rem;
+  font-weight: 400;
+}
+
+.form-section form div span {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  gap: 8px;
+}
+
+.eye-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  background: #f7f7fb;
+  color: #697189;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.eye-btn:hover {
+  color: var(--purple);
+  border-color: #d8cafa;
+  background: #faf8ff;
+}
+
+.button-add {
+  border: none;
+  outline: none;
+  background-color: #6c5ce7;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 5px;
+  transition: all ease 0.1s;
+  box-shadow: 0px 5px 0px 0px #a29bfe;
+}
+
+.button-add i {
+  margin-right: 8px;
+}
+
+
+
+.button-add:active {
+  transform: translateY(5px);
+  box-shadow: 0px 0px 0px 0px #a29bfe;
+}
+
+.saved-passwords {
+  margin-top: 46px;
+  text-align: center;
+}
+
+.saved-passwords h2 {
+  color: var(--text);
+}
+
+#noPass {
+  width: fit-content;
+  margin: 10px auto 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+table {
+  width: 100%;
+  margin: 18px auto 0;
+  border-spacing: 0;
+  border-collapse: separate;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px rgba(35, 41, 70, 0.08);
+}
+
+thead {
+  background: var(--navy);
+  color: #fff;
+}
+
+th {
+  padding: 15px 12px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-align: center;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+th:last-child {
+  border-right: none;
+}
+
+tbody {
+  background: var(--surface);
+}
+
+td {
+  min-width: 72px;
+  padding: 13px 12px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid #f0f1f5;
+  font-size: 0.86rem;
+  text-align: center;
+  color: #40495d;
+}
+
+td:last-child {
+  border-right: none;
+}
+
+tbody tr {
+  transition: background 160ms ease;
+}
+
+tbody tr:hover {
+  background: #fafaff;
+}
+
+td i {
+  color: #7b8498;
+  cursor: pointer;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+td i:hover {
+  color: var(--purple);
+  transform: scale(1.08);
+}
+
+.hide {
+  display: none;
+}
+
+.password {
+  min-width: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.password p {
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 760px) {
+  header {
+    height: 68px;
+  }
+
+  main {
+    width: min(100% - 24px, 1120px);
+    padding-top: 28px;
+  }
+
+  .form-section form {
+    padding: 22px 18px;
+  }
+
+  .saved-passwords {
+    margin-top: 38px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    min-width: 110px;
+  }
+}
+
+@media (max-width: 420px) {
+  main {
+    width: calc(100% - 20px);
+  }
+
+  .form-section form {
+    border-radius: 14px;
+  }
+}
